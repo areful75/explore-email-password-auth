@@ -6,6 +6,7 @@ const NavBar = () => {
     <li><NavLink to='/'>Home</NavLink></li>
     <li><NavLink to='/login'>LogIn</NavLink></li>
     <li><NavLink to='/registration'>registration</NavLink></li>
+    <li><NavLink to='/signup'>SignUp</NavLink></li>
     </>
     return (
         <div className="navbar bg-base-100 shadow-sm">

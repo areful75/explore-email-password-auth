@@ -8,6 +8,7 @@ import Root from './Layout/Root.jsx';
 import Home from './Home/Home.jsx';
 import Login from './Login/Login.jsx';
 import Registration from './Registration.jsx';
+import SignUp from './SignUp/SignUp.jsx';
 
 const router = createBrowserRouter([
   {
@@ -16,7 +17,8 @@ const router = createBrowserRouter([
     children:[
       {index:true,Component:Home},
       {path:'/login',Component:Login},
-      {path:'/registration',Component:Registration}
+      {path:'/registration',Component:Registration},
+      {path:'/signup',Component:SignUp}
 
     ]
   },
