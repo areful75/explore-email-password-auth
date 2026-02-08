@@ -1,19 +1,29 @@
+import { createUserWithEmailAndPassword } from 'firebase/auth';
 import React from 'react';
+import { auth } from './Firebase.init';
 
 const Registration = () => {
     const handleRegister = (event) => {
         event.preventDefault();
         const email=event.target.email.value;
         const password=event.target.password.value;
-        console.log(email,password);
+        //console.log(email,password);
+
+        createUserWithEmailAndPassword(auth, email, password)
+        .then(result=>{
+            console.log(result);
+
+        })
+            .catch(error=>{
+                console.log(error);
+            })
     }
     return (
-        <div>
-            <h1>Registration Form</h1>
-            <form  onSubmit={handleRegister}>
+        <div className='max-w-sm mx-auto mt-12'>
+            <h1 className='text-2xl font-bold mb-4'>Registration Form</h1>
+            <form className='space-y-4'  onSubmit={handleRegister}>
                 {/* email field */}
-                <div className="join">
-                    <div>
+               
                         <label className="input validator join-item">
                             <svg className="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                 <g
@@ -29,9 +39,8 @@ const Registration = () => {
                             </svg>
                             <input type="email" name='email' placeholder="mail@site.com" required />
                         </label>
-                        <div className="validator-hint hidden">Enter valid email address</div>
-                    </div>
-                </div>
+                       
+               
                 <br />
                 {/* password field */}
                 <label className="input validator">
